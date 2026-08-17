@@ -1,0 +1,507 @@
+<!-- 
+  ===========================================================================
+  BAKERY CAFÉ SINGLE-PAGE LANDING SITE
+  Sections: 1. Hero, 2. Coffee, 3. Bread, 4. Pastries/Extras, 5. Footer
+  ===========================================================================
+-->
+<div id="bakery-landing-page" class="min-h-screen bg-[#FAF7F2] text-[#2A211D] flex flex-col selection:bg-[#C85A32] selection:text-white">
+  
+  <!-- =========================================================================
+       TOP NAVIGATION BAR (Sticky, Minimalist & Artisanal)
+       ========================================================================= -->
+  <header id="site-header" class="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#EADBCE]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Title -->
+      <button id="brand-logo-button" type="button" (click)="scrollToSection('hero-section')" class="cursor-pointer text-left group flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-[#EADBCE] text-[#C85A32] flex items-center justify-center font-serif text-lg font-bold group-hover:bg-[#C85A32] group-hover:text-white transition-colors duration-200">
+          H
+        </span>
+        <div>
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#2A211D] group-hover:text-[#C85A32] transition-colors">
+            {{ bakeryName() }}
+          </span>
+          <span class="hidden sm:inline-block ml-2 text-xs uppercase tracking-widest text-[#746860] font-medium">
+            Bakery & Café
+          </span>
+        </div>
+      </button>
+
+      <!-- Quick Nav Links -->
+      <nav id="quick-nav-links" class="flex items-center gap-1 sm:gap-2">
+        <button
+          id="nav-link-coffee"
+          type="button"
+          (click)="scrollToSection('coffee-section')"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#746860] hover:text-[#2A211D] hover:bg-[#EADBCE]/50 transition-all duration-200"
+        >
+          Coffee
+        </button>
+        <button
+          id="nav-link-bread"
+          type="button"
+          (click)="scrollToSection('bread-section')"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#746860] hover:text-[#2A211D] hover:bg-[#EADBCE]/50 transition-all duration-200"
+        >
+          Bread
+        </button>
+        <button
+          id="nav-link-pastries"
+          type="button"
+          (click)="scrollToSection('pastries-section')"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#746860] hover:text-[#2A211D] hover:bg-[#EADBCE]/50 transition-all duration-200"
+        >
+          Pastries
+        </button>
+        <button
+          id="nav-link-visit"
+          type="button"
+          (click)="scrollToSection('footer-section')"
+          class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#C85A32] bg-[#FAF0E6] hover:bg-[#C85A32] hover:text-white transition-all duration-200 ml-1"
+        >
+          <mat-icon class="text-sm! w-3.5! h-3.5! leading-none!">place</mat-icon>
+          <span>Visit Us</span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SECTION 1: HERO
+       Bakery name, short tagline, hero image, hours/location snippet, subtle CTA
+       ========================================================================= -->
+  <section id="hero-section" class="pt-8 pb-16 sm:pt-14 sm:pb-20 border-b border-[#EADBCE]/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- Left: Text content -->
+        <div class="lg:col-span-7 space-y-6 text-left">
+          
+          <!-- Fresh status badge -->
+          <div id="hero-status-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF0E6] border border-[#EADBCE] text-[#C85A32] text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-[#C85A32] animate-pulse"></span>
+            <span>Freshly Baked Every Morning</span>
+          </div>
+
+          <!-- Bakery Title & Tagline -->
+          <div class="space-y-3">
+            <h1 id="hero-bakery-title" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#2A211D] leading-[1.12]">
+              {{ bakeryName() }}
+            </h1>
+            <p id="hero-tagline" class="font-serif italic text-xl sm:text-2xl text-[#C85A32] font-normal">
+              {{ bakeryTagline() }}
+            </p>
+          </div>
+
+          <!-- Story / Description -->
+          <p id="hero-description" class="text-[#746860] text-base sm:text-lg leading-relaxed max-w-xl">
+            {{ bakeryDescription() }}
+          </p>
+
+          <!-- Hours & Location Snippet Card -->
+          <div id="hero-snippet-card" class="bg-white/80 border border-[#EADBCE] rounded-2xl p-4 sm:p-5 shadow-xs space-y-2.5 max-w-lg">
+            <div class="flex items-start gap-3">
+              <mat-icon class="text-[#C85A32] text-xl! w-5! h-5! shrink-0 mt-0.5">location_on</mat-icon>
+              <div class="text-sm">
+                <span class="font-semibold text-[#2A211D] block">{{ address() }}</span>
+                <span class="text-[#746860] text-xs">Neighborhood artisanal bakehouse & espresso bar</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 pt-2 border-t border-[#EADBCE]/50">
+              <mat-icon class="text-[#C85A32] text-xl! w-5! h-5! shrink-0 mt-0.5">schedule</mat-icon>
+              <div class="text-sm">
+                <span class="font-semibold text-[#2A211D] block">{{ hoursShort() }}</span>
+                <span class="text-[#746860] text-xs">Closed Mondays • Serving until sold out</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div id="hero-cta-group" class="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+            <button
+              id="hero-cta-menu-button"
+              type="button"
+              (click)="scrollToSection('coffee-section')"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#C85A32] hover:bg-[#B54E29] text-white font-medium text-sm sm:text-base shadow-sm hover:shadow transition-all duration-200 cursor-pointer"
+            >
+              <span>See Our Menu</span>
+              <mat-icon class="text-lg! w-5! h-5!">arrow_downward</mat-icon>
+            </button>
+            <button
+              id="hero-cta-hours-button"
+              type="button"
+              (click)="scrollToSection('footer-section')"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-[#FAF0E6] text-[#2A211D] border border-[#EADBCE] font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer"
+            >
+              <mat-icon class="text-lg! w-5! h-5! text-[#746860]">storefront</mat-icon>
+              <span>Hours & Location</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right: Hero Image Container -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-2xl overflow-hidden shadow-md border border-[#EADBCE] bg-white aspect-4/3 sm:aspect-5/4 lg:aspect-4/5">
+            <img
+              id="hero-main-image"
+              [src]="heroImage()"
+              alt="Artisanal freshly baked bread and hot coffee at Hearth & Crumb"
+              class="w-full h-full object-cover object-center transform hover:scale-102 transition-transform duration-700 ease-out"
+              referrerpolicy="no-referrer"
+            />
+            
+            <!-- Warm overlay gradient on bottom for subtle depth -->
+            <div class="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent pointer-events-none"></div>
+
+            <!-- Floating pill over hero image -->
+            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-xl p-3 border border-[#EADBCE] shadow-sm flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-[#FAF0E6] flex items-center justify-center shrink-0 text-[#C85A32]">
+                <mat-icon class="text-xl! w-5! h-5!">local_cafe</mat-icon>
+              </div>
+              <div class="text-xs">
+                <p class="font-semibold text-[#2A211D]">Wild Yeast & Organic Grain</p>
+                <p class="text-[#746860]">No additives, long natural ferment</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: COFFEE MENU
+       4-6 items, each with name, 1-line description, price
+       ========================================================================= -->
+  <section id="coffee-section" class="py-16 sm:py-20 border-b border-[#EADBCE]/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      
+      <!-- Section Header -->
+      <div class="max-w-xl mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C85A32] mb-2">
+          <mat-icon class="text-base! w-4! h-4!">local_cafe</mat-icon>
+          <span>Espresso & Brews</span>
+        </div>
+        <h2 id="coffee-section-heading" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#2A211D]">
+          Specialty Coffee
+        </h2>
+        <p class="text-[#746860] text-sm sm:text-base mt-2">
+          Thoughtfully sourced, precision extracted. Roasted locally in small weekly batches.
+        </p>
+      </div>
+
+      <!-- Coffee Items Grid -->
+      <div id="coffee-items-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        @for (item of coffeeItems; track item.id) {
+          <article
+            [id]="item.id"
+            class="bg-white rounded-2xl p-5 sm:p-6 border border-[#EADBCE] shadow-xs hover:border-[#C85A32]/40 transition-colors duration-200 flex flex-col justify-between"
+          >
+            <div>
+              <!-- Title, Badge & Price Row -->
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-[#2A211D]">
+                    {{ item.name }}
+                  </h3>
+                  @if (item.badge) {
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF0E6] text-[#C85A32] border border-[#EADBCE]">
+                      {{ item.badge }}
+                    </span>
+                  }
+                </div>
+                <span class="font-serif text-lg font-bold text-[#C85A32] whitespace-nowrap">
+                  {{ item.price }}
+                </span>
+              </div>
+
+              <!-- 1-line description -->
+              <p class="text-[#746860] text-sm leading-relaxed">
+                {{ item.description }}
+              </p>
+            </div>
+
+            @if (item.tag) {
+              <div class="mt-3 pt-3 border-t border-[#FAF0E6] flex items-center gap-1.5 text-xs text-[#8C7E75]">
+                <mat-icon class="text-sm! w-3.5! h-3.5! text-[#C85A32]">verified</mat-icon>
+                <span>{{ item.tag }}</span>
+              </div>
+            }
+          </article>
+        }
+      </div>
+
+      <!-- Milk & Add-on Note -->
+      <div id="coffee-note" class="mt-8 p-4 rounded-xl bg-[#FAF0E6]/70 border border-[#EADBCE] text-xs sm:text-sm text-[#746860] flex items-center justify-between flex-wrap gap-2">
+        <span class="flex items-center gap-2">
+          <mat-icon class="text-[#C85A32] text-base! w-4! h-4!">eco</mat-icon>
+          <span>Organic whole milk, oat milk, or house-made almond milk available for all drinks.</span>
+        </span>
+        <span class="text-[#C85A32] font-semibold">Decaf espresso & extra shots available</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: BREAD MENU
+       4-6 items, each with name, 1-line description, price
+       ========================================================================= -->
+  <section id="bread-section" class="py-16 sm:py-20 border-b border-[#EADBCE]/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      
+      <!-- Section Header -->
+      <div class="max-w-xl mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C85A32] mb-2">
+          <mat-icon class="text-base! w-4! h-4!">bakery_dining</mat-icon>
+          <span>Natural Fermentation</span>
+        </div>
+        <h2 id="bread-section-heading" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#2A211D]">
+          Artisan Sourdough & Hearth Breads
+        </h2>
+        <p class="text-[#746860] text-sm sm:text-base mt-2">
+          Stoneground organic flours, natural wild leaven, and 36-hour cold proofing for deep flavor and easy digestion.
+        </p>
+      </div>
+
+      <!-- Bread Items Grid -->
+      <div id="bread-items-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        @for (item of breadItems; track item.id) {
+          <article
+            [id]="item.id"
+            class="bg-white rounded-2xl p-5 sm:p-6 border border-[#EADBCE] shadow-xs hover:border-[#C85A32]/40 transition-colors duration-200 flex flex-col justify-between"
+          >
+            <div>
+              <!-- Title, Badge & Price Row -->
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-[#2A211D]">
+                    {{ item.name }}
+                  </h3>
+                  @if (item.badge) {
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF0E6] text-[#C85A32] border border-[#EADBCE]">
+                      {{ item.badge }}
+                    </span>
+                  }
+                </div>
+                <span class="font-serif text-lg font-bold text-[#C85A32] whitespace-nowrap">
+                  {{ item.price }}
+                </span>
+              </div>
+
+              <!-- 1-line description -->
+              <p class="text-[#746860] text-sm leading-relaxed">
+                {{ item.description }}
+              </p>
+            </div>
+          </article>
+        }
+      </div>
+
+      <!-- Sourdough schedule banner -->
+      <div id="bread-baking-note" class="mt-8 p-4 rounded-xl bg-white border border-[#EADBCE] text-xs sm:text-sm text-[#746860] flex items-center gap-3">
+        <mat-icon class="text-[#C85A32] text-xl! w-5! h-5! shrink-0">timer</mat-icon>
+        <div>
+          <span class="font-semibold text-[#2A211D]">Loaves come out of the hearth daily at 7:00 AM & 11:30 AM.</span>
+          <span class="block sm:inline sm:ml-1">We recommend pre-slicing at home once fully cooled to room temperature.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: PASTRIES / MENU (SMALL EXTRAS)
+       3-5 items, each with name, 1-line description, price
+       ========================================================================= -->
+  <section id="pastries-section" class="py-16 sm:py-20 border-b border-[#EADBCE]/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      
+      <!-- Section Header -->
+      <div class="max-w-xl mb-10 sm:mb-12">
+        <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C85A32] mb-2">
+          <mat-icon class="text-base! w-4! h-4!">cookie</mat-icon>
+          <span>Laminated Dough & Sweets</span>
+        </div>
+        <h2 id="pastries-section-heading" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#2A211D]">
+          Pastries & Daily Extras
+        </h2>
+        <p class="text-[#746860] text-sm sm:text-base mt-2">
+          Rolled by hand with cultured French butter and baked throughout the morning until golden crisp.
+        </p>
+      </div>
+
+      <!-- Pastry Items Grid -->
+      <div id="pastries-items-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        @for (item of pastryItems; track item.id) {
+          <article
+            [id]="item.id"
+            class="bg-white rounded-2xl p-5 sm:p-6 border border-[#EADBCE] shadow-xs hover:border-[#C85A32]/40 transition-colors duration-200 flex flex-col justify-between"
+          >
+            <div>
+              <!-- Title & Price Row -->
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h3 class="font-serif text-lg font-bold text-[#2A211D]">
+                  {{ item.name }}
+                </h3>
+                <span class="font-serif text-lg font-bold text-[#C85A32] whitespace-nowrap">
+                  {{ item.price }}
+                </span>
+              </div>
+
+              @if (item.badge) {
+                <div class="mb-2">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FAF0E6] text-[#C85A32] border border-[#EADBCE]">
+                    {{ item.badge }}
+                  </span>
+                </div>
+              }
+
+              <!-- 1-line description -->
+              <p class="text-[#746860] text-sm leading-relaxed">
+                {{ item.description }}
+              </p>
+            </div>
+          </article>
+        }
+      </div>
+
+      <!-- Custom Catering / Box note -->
+      <div id="pastries-box-note" class="mt-8 p-4 rounded-xl bg-[#FAF0E6]/70 border border-[#EADBCE] text-xs sm:text-sm text-[#746860] flex items-center justify-between flex-wrap gap-2">
+        <span class="flex items-center gap-2">
+          <mat-icon class="text-[#C85A32] text-base! w-4! h-4!">celebration</mat-icon>
+          <span>Need pastry boxes for morning meetings or weekend gatherings? Stop by or call in advance.</span>
+        </span>
+        <span class="text-[#C85A32] font-semibold">Assorted 6 & 12 pastry boxes available</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: FOOTER
+       Address, opening hours, phone/social icons, map link placeholder
+       ========================================================================= -->
+  <footer id="footer-section" class="bg-[#2A211D] text-[#FAF7F2] pt-16 pb-12 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-white/10">
+        
+        <!-- Col 1: Brand & Tagline -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full bg-[#C85A32] text-white flex items-center justify-center font-serif text-lg font-bold">
+              H
+            </span>
+            <span class="font-serif text-2xl font-bold tracking-tight text-white">
+              {{ bakeryName() }}
+            </span>
+          </div>
+          <p class="text-[#EADBCE]/80 text-sm leading-relaxed max-w-sm">
+            Handcrafted with patience, fire, and flour. Bringing fresh artisan sourdough and coffee to the neighborhood every single sunrise.
+          </p>
+          <div class="pt-2 flex items-center gap-3">
+            <!-- Social Icon: Instagram -->
+            <a
+              id="footer-social-instagram"
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              class="w-10 h-10 rounded-full bg-white/5 hover:bg-[#C85A32] text-[#FAF7F2] border border-white/10 flex items-center justify-center transition-colors duration-200"
+            >
+              <mat-icon class="text-lg! w-5! h-5!">photo_camera</mat-icon>
+            </a>
+            <!-- Social Icon: Email -->
+            <a
+              id="footer-social-email"
+              [href]="'mailto:' + email()"
+              aria-label="Send Email"
+              class="w-10 h-10 rounded-full bg-white/5 hover:bg-[#C85A32] text-[#FAF7F2] border border-white/10 flex items-center justify-center transition-colors duration-200"
+            >
+              <mat-icon class="text-lg! w-5! h-5!">mail</mat-icon>
+            </a>
+            <!-- Social Icon: Phone -->
+            <a
+              id="footer-social-phone"
+              [href]="'tel:' + phone()"
+              aria-label="Call Bakery"
+              class="w-10 h-10 rounded-full bg-white/5 hover:bg-[#C85A32] text-[#FAF7F2] border border-white/10 flex items-center justify-center transition-colors duration-200"
+            >
+              <mat-icon class="text-lg! w-5! h-5!">phone</mat-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Opening Hours -->
+        <div class="md:col-span-4 space-y-3">
+          <h3 id="footer-hours-title" class="font-serif text-lg font-bold text-white tracking-wide">
+            Opening Hours
+          </h3>
+          <ul class="space-y-2 text-sm text-[#EADBCE]/85">
+            <li class="flex justify-between items-center py-1 border-b border-white/5">
+              <span>Tuesday – Friday</span>
+              <span class="font-medium text-white">6:30 AM – 4:00 PM</span>
+            </li>
+            <li class="flex justify-between items-center py-1 border-b border-white/5">
+              <span>Saturday – Sunday</span>
+              <span class="font-medium text-white">7:00 AM – 3:30 PM</span>
+            </li>
+            <li class="flex justify-between items-center py-1 text-[#C85A32]">
+              <span>Monday</span>
+              <span class="font-medium">Closed (Baking Prep)</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Location & Map Link Placeholder -->
+        <div class="md:col-span-3 space-y-3">
+          <h3 id="footer-location-title" class="font-serif text-lg font-bold text-white tracking-wide">
+            Visit Us
+          </h3>
+          <div class="text-sm text-[#EADBCE]/85 space-y-1.5">
+            <p class="font-medium text-white">{{ address() }}</p>
+            <p class="text-xs text-[#EADBCE]/70">Corner of 4th & Maplewood</p>
+            <p class="text-xs text-[#EADBCE]/70">{{ phone() }}</p>
+          </div>
+
+          <!-- Map Link Placeholder -->
+          <div class="pt-2">
+            <a
+              id="footer-map-link"
+              href="https://maps.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-[#C85A32] text-white text-xs font-semibold border border-white/15 transition-colors duration-200"
+            >
+              <mat-icon class="text-sm! w-4! h-4!">map</mat-icon>
+              <span>Get Directions on Map</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom copyright & developer notes -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#EADBCE]/60">
+        <p id="footer-copyright">
+          © {{ bakeryName() }}. All rights reserved. Handcrafted sourdough & specialty coffee.
+        </p>
+        <div class="flex items-center gap-4">
+          <button id="footer-back-to-top" type="button" (click)="scrollToSection('hero-section')" class="hover:text-white transition-colors cursor-pointer text-xs">
+            Back to top ↑
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</div>
+

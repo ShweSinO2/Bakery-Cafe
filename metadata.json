@@ -1,0 +1,7 @@
+{
+  "name": "Bakery Café",
+  "description": "A warm, artisanal single-page landing site and menu showcase for a neighborhood bakery café.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
